@@ -65,3 +65,13 @@ python -m http.server 8000
 Then visit:
 - On your computer: `http://localhost:8000`
 - On your phone (connected to the same Wi-Fi): `http://<YOUR_COMPUTER_IP>:8000`
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+- `ArrowDown` / `PageDown`: Scroll down to next interactive moment
+- `ArrowUp` / `PageUp`: Scroll up to previous interactive moment
+- `ArrowLeft` / `ArrowRight`: Navigate through photos in lightbox mode
+- `Escape`: Close photo lightbox mode
+
