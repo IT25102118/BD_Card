@@ -587,27 +587,40 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxClose = document.getElementById('lightbox-close');
   const lightboxBackdrop = document.getElementById('lightbox-backdrop');
 
+  let currentLightboxIndex = 0;
+
+  function showLightboxCard(idx) {
+    if (idx < 0) idx = polaroidCards.length - 1;
+    if (idx >= polaroidCards.length) idx = 0;
+    currentLightboxIndex = idx;
+
+    const card = polaroidCards[idx];
+    if (!card) return;
+
+    const img = card.querySelector('.polaroid-img');
+    const title = card.querySelector('.caption-title').textContent;
+    const date = card.querySelector('.caption-date').textContent;
+    const caption = card.getAttribute('data-caption') || title;
+    const tag = card.getAttribute('data-tag') || `Memory ${idx + 1}`;
+
+    if (lightbox && lightboxImg) {
+      lightboxImg.src = img.src;
+      lightboxImg.style.objectPosition = img.style.objectPosition || 'center center';
+      lightboxTitle.textContent = title;
+      lightboxDesc.textContent = caption;
+      lightboxTag.textContent = `${tag} • ${date}`;
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      if (lightboxCounter) {
+        lightboxCounter.textContent = `${idx + 1} of ${polaroidCards.length}`;
+      }
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
   polaroidCards.forEach((card, idx) => {
     card.addEventListener('click', () => {
-      const img = card.querySelector('.polaroid-img');
-      const title = card.querySelector('.caption-title').textContent;
-      const date = card.querySelector('.caption-date').textContent;
-      const caption = card.getAttribute('data-caption') || title;
-      const tag = card.getAttribute('data-tag') || `Memory ${idx + 1}`;
-
-      if (lightbox && lightboxImg) {
-        lightboxImg.src = img.src;
-        lightboxImg.style.objectPosition = img.style.objectPosition || 'center center';
-        lightboxTitle.textContent = title;
-        lightboxDesc.textContent = caption;
-        lightboxTag.textContent = `${tag} • ${date}`;
-        const lightboxCounter = document.getElementById('lightbox-counter');
-        if (lightboxCounter) {
-          lightboxCounter.textContent = `${idx + 1} of ${polaroidCards.length}`;
-        }
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
+      showLightboxCard(idx);
     });
   });
 
@@ -620,6 +633,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
   if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+
+  // Keyboard navigation for lightbox & story moments
+  const sectionIds = ['moment-1', 'moment-2', 'moment-3', 'moment-4', 'moment-cake', 'moment-5'];
+  window.addEventListener('keydown', (e) => {
+    if (lightbox && lightbox.classList.contains('active')) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        showLightboxCard(currentLightboxIndex + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        showLightboxCard(currentLightboxIndex - 1);
+      }
+      return;
+    }
+
+    // Story navigation via keyboard when lightbox is closed
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+      const scrollPos = window.scrollY + 200;
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop > scrollPos) {
+          e.preventDefault();
+          scrollToSection(id);
+          break;
+        }
+      }
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      const scrollPos = window.scrollY - 200;
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const id = sectionIds[i];
+        const el = document.getElementById(id);
+        if (el && el.offsetTop < scrollPos) {
+          e.preventDefault();
+          scrollToSection(id);
+          break;
+        }
+      }
+    }
+  });
 
 
   // =========================================================================
