@@ -46,9 +46,6 @@ A romantic, mobile-friendly interactive 22nd birthday website designed with a dr
 7. **Audio Atmosphere (Romantic Chime Melodies)**
    - Built-in Web Audio API romantic synthesizer that plays a gentle chime/music-box melody with **zero external audio dependencies** (works reliably offline and on any device).
    - Floating audio pill with play/pause and animated sound wave equalizer.
-8. **In-Browser Customizer Drawer**
-   - An inline customization panel accessible via *"✏️ Customize Website Details"*.
-   - Allows live editing of his name, your signature, the Chapter 22 wish message, and your letter.
 
 ---
 
