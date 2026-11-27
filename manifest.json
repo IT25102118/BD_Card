@@ -1,0 +1,18 @@
+{
+  "name": "Happy 22nd Birthday, My Love! ❤️",
+  "short_name": "Happy Birthday ❤️",
+  "description": "A special birthday surprise made with all my love, just for you.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF0EB",
+  "theme_color": "#FFF0EB",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
