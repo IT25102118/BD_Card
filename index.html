@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Happy Birthday, My Love ❤️</title>
+  
+  <!-- Meta tags for romantic preview -->
+  <meta name="description" content="A special birthday surprise made with all my love, just for you.">
+  <meta name="theme-color" content="#FFF0EB">
+
+  <!-- Google Fonts: Playfair Display, Great Vibes, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Canvas Background for Stars, Hearts & Bokeh -->
+  <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
+
+  <!-- Confetti Canvas for Grand Finale & Celebrations -->
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+  <!-- Floating Audio Player Bar -->
+  <aside class="audio-widget" id="audio-widget" aria-label="Music player">
+    <button class="audio-btn" id="audio-toggle-btn" title="Play romantic music" aria-label="Play romantic music">
+      <span class="music-icon" id="music-icon">🎵</span>
+      <span class="audio-text" id="audio-status-text">Play Melody</span>
+      <div class="audio-wave" id="audio-wave">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </button>
+  </aside>
+
+  <!-- Quick Progress Navigation Dots -->
+  <nav class="story-nav" id="story-nav" aria-label="Story sections navigation">
+    <button class="nav-dot active" data-target="moment-1" title="Welcome"><span class="dot-tooltip">Welcome</span></button>
+    <button class="nav-dot" data-target="moment-2" title="Letter"><span class="dot-tooltip">Letter</span></button>
+    <button class="nav-dot" data-target="moment-3" title="22 Years of YOU"><span class="dot-tooltip">22 Years of YOU</span></button>
+    <button class="nav-dot" data-target="moment-4" title="Reasons"><span class="dot-tooltip">Reasons I Love You</span></button>
+    <button class="nav-dot" data-target="moment-cake" title="Birthday Cake"><span class="dot-tooltip">Make a Wish</span></button>
+    <button class="nav-dot" data-target="moment-5" title="Grand Finale"><span class="dot-tooltip">My Promise</span></button>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="experience-wrapper">
+
+    <!-- ==============================================
+         MOMENT 1: WELCOME SCREEN
+         ============================================== -->
+    <section class="story-moment moment-welcome" id="moment-1">
+      <div class="glass-card welcome-card">
+        <div class="sparkle-badge">
+          <span class="sparkle-icon">✨</span>
+          <span>A Special Day For The Most Special Person</span>
+          <span class="sparkle-icon">✨</span>
+        </div>
+
+        <div class="heart-pulse-container">
+          <div class="glowing-heart-avatar">
+            <svg class="heart-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <div class="heart-aura"></div>
+          </div>
+        </div>
+
+        <h1 class="welcome-title">
+          Happy 22nd Birthday,<br>
+          <span class="script-highlight">My Love!</span>
+          <span class="title-heart">❤️</span>
+        </h1>
+
+        <p class="welcome-subtitle">
+          Today is all about celebrating 22 extraordinary years of you—the boy with the gentlest heart, the brightest smile, and the sweetest soul in my universe.
+        </p>
+
+        <div class="birthday-milestone-badge" id="birthday-badge">
+          <span class="badge-icon">🎂</span>
+          <div class="badge-text-wrap">
+            <span class="badge-subtitle">CHAPTER 22 BEGINS TODAY</span>
+            <span class="badge-title">Celebrating 22 Magical Years Of You ✨</span>
+          </div>
+        </div>
+
+        <div class="welcome-action-group">
+          <button class="romantic-btn primary-pulse" id="btn-start-journey">
+            <span class="btn-text">I made something for you</span>
+            <span class="btn-icon">💌</span>
+            <span class="btn-glow"></span>
+          </button>
+        </div>
+
+        <p class="audio-hint-text">
+          <span class="headphone-icon">🎧</span> Tap to turn on sound for the full experience
+        </p>
+      </div>
+
+      <div class="scroll-down-indicator" data-scroll-to="moment-2">
+        <span>Scroll or tap to begin</span>
+        <div class="arrow-bounce">↓</div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         MOMENT 2: ANIMATED ENVELOPE & LETTER
+         ============================================== -->
+    <section class="story-moment moment-envelope-section" id="moment-2">
+      <div class="section-header">
+        <span class="sub-heading">For Your Eyes Only</span>
+        <h2 class="section-title">A Letter From My Heart</h2>
+        <div class="divider-romantic"><span>❦</span></div>
+      </div>
+
+      <div class="envelope-scene-container">
+        
+        <!-- Interactive 3D Envelope -->
+        <div class="envelope-wrapper" id="envelope-wrapper">
+          <div class="envelope" id="envelope">
+            
+            <!-- Flap -->
+            <div class="envelope-flap" id="envelope-flap"></div>
+            
+            <!-- Pocket back & side folds -->
+            <div class="envelope-back"></div>
+            <div class="envelope-pocket"></div>
+            
+            <!-- Letter Peek -->
+            <div class="letter-preview" id="letter-preview">
+              <div class="preview-line line-short"></div>
+              <div class="preview-line"></div>
+              <div class="preview-line line-heart">❤</div>
+            </div>
+
+            <!-- Wax Seal with Heart -->
+            <button class="wax-seal" id="wax-seal" aria-label="Open Birthday Letter">
+              <span class="seal-glow"></span>
+              <span class="seal-inner">
+                <svg viewBox="0 0 24 24" class="seal-heart" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </span>
+              <span class="seal-click-text">TAP TO OPEN</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- The Unfolded Letter Modal / Container -->
+        <div class="letter-sheet" id="letter-sheet">
+          <div class="letter-texture">
+            <button class="btn-close-letter" id="btn-close-letter" aria-label="Fold letter back">✕</button>
+            
+            <div class="letter-stamp">
+              <span>SPECIAL 22ND BIRTHDAY DELIVERY</span>
+              <strong>WITH ALL MY LOVE</strong>
+            </div>
+
+            <div class="letter-scroll-area">
+              <div class="letter-content">
+                <h3 class="letter-headline">Happy 22nd Birthday, My Babe! 🎂❤️</h3>
+                
+                <p class="letter-salutation">My sweetest babe,</p>
+                
+                <p class="letter-paragraph">
+                  Today is all about you, my love. 🥹❤️
+                </p>
+                
+                <p class="letter-paragraph">
+                  22 years ago, the world was blessed with a beautiful little boy, and today that little boy has grown into the amazing man I love so much.
+                </p>
+
+                <p class="letter-paragraph">
+                  Babe, I hope you know how proud I am of you. Of the person you are, the dreams you're chasing, and the man you're becoming. I wish I could give you every happiness in this world because you deserve nothing less.
+                </p>
+
+                <p class="letter-paragraph">
+                  As you turn 22, I hope life brings you beautiful opportunities, endless happiness, good health, success, and everything your heart has been wishing for. I hope you never lose that precious smile I love so much.
+                </p>
+
+                <p class="letter-paragraph highlight-quote">
+                  “And babe, whatever this new chapter brings, I want you to remember that someone is always here believing in you, cheering for you, and loving you with her whole heart. That's me. 🥹💕”
+                </p>
+
+                <p class="letter-paragraph">
+                  Thank you for being the wonderful person you are and for making my world a little more beautiful just by being in it.
+                </p>
+
+                <p class="letter-paragraph letter-mid-title">
+                  <strong>Happy 22nd Birthday, my handsome babe! 👑🎂</strong>
+                </p>
+
+                <p class="letter-paragraph">
+                  Keep growing, keep dreaming, and keep shining.
+                </p>
+
+                <p class="letter-paragraph">
+                  I love you more than words could ever explain.
+                </p>
+
+                <div class="letter-signature">
+                  <span class="script-sign">Forever your girl. ❤️💋</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="letter-footer-actions">
+              <button class="romantic-btn sm" id="btn-to-memories">
+                <span>Next: 22 Years of YOU 📸</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         MOMENT 3: 22 YEARS OF YOU - PHOTO GALLERY
+         ============================================== -->
+    <section class="story-moment moment-gallery" id="moment-3">
+      <div class="section-header">
+        <span class="sub-heading">Celebrating Every Step of Your Journey</span>
+        <h2 class="section-title">22 Years of YOU 👑</h2>
+        <div class="divider-romantic"><span>❦</span></div>
+        <p class="section-desc">From the sweetest little boy to the amazing man you are today. This day is all about you. ❤️</p>
+      </div>
+
+      <div class="polaroid-grid" id="polaroid-grid">
+        
+        <!-- Polaroid Card 1: Childhood Photo -->
+        <div class="polaroid-card" data-tilt data-caption="22 years ago, the world got someone truly special." data-date="22 Years Ago" data-tag="Childhood Memory">
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-photo-frame">
+            <img src="images/childhood-boy.jpg" alt="Our Little Birthday Boy" class="polaroid-img" style="object-position: center 25%;" loading="lazy">
+            <div class="photo-overlay">
+              <span>View Memory 🔍</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">
+            <span class="caption-title">Our Little Birthday Boy 🧸</span>
+            <span class="caption-date">Childhood Memory • 22 Years Ago</span>
+          </div>
+        </div>
+
+        <!-- Polaroid Card 2: Solo Birthday Portrait (Suit & Fairy Lights) -->
+        <div class="polaroid-card" data-tilt data-caption="Here's to 22 beautiful years of you." data-date="Under Fairy Lights" data-tag="Birthday Portrait">
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-photo-frame">
+            <img src="images/birthday-boy.jpg" alt="The Birthday King" class="polaroid-img" style="object-position: center 20%;" loading="lazy">
+            <div class="photo-overlay">
+              <span>View Memory 🔍</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">
+            <span class="caption-title">The Birthday King 👑</span>
+            <span class="caption-date">Birthday Portrait • Chapter 22</span>
+          </div>
+        </div>
+
+        <!-- Polaroid Card 3: Smiling Solo Photo -->
+        <div class="polaroid-card" data-tilt data-caption="May your 22nd year be filled with reasons to smile." data-date="Pure Happiness" data-tag="Brightest Smile">
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-photo-frame">
+            <img src="images/smile-solo.jpg" alt="That Smile I Adore" class="polaroid-img" style="object-position: center 20%;" loading="lazy">
+            <div class="photo-overlay">
+              <span>View Memory 🔍</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">
+            <span class="caption-title">That Smile I Adore ❤️</span>
+            <span class="caption-date">Brightest Smile • Pure Happiness</span>
+          </div>
+        </div>
+
+        <!-- Polaroid Card 4: Natural Candid Solo Photo -->
+        <div class="polaroid-card" data-tilt data-caption="Never stop being your wonderful self." data-date="Authentic &amp; True" data-tag="Just You">
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-photo-frame">
+            <img src="images/candid-solo.jpg" alt="Just Being You" class="polaroid-img" style="object-position: center 25%;" loading="lazy">
+            <div class="photo-overlay">
+              <span>View Memory 🔍</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">
+            <span class="caption-title">Just Being You 🤍</span>
+            <span class="caption-date">Candid Moments • Just You</span>
+          </div>
+        </div>
+
+        <!-- Polaroid Card 5: Stylish Solo Photo -->
+        <div class="polaroid-card" data-tilt data-caption="Keep shining in your own special way." data-date="Sharp &amp; Golden" data-tag="Stylish Look">
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-photo-frame">
+            <img src="images/stylish-solo.jpg" alt="Handsome As Always" class="polaroid-img" style="object-position: center 20%;" loading="lazy">
+            <div class="photo-overlay">
+              <span>View Memory 🔍</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">
+            <span class="caption-title">Handsome As Always ✨</span>
+            <span class="caption-date">Sharp &amp; Golden • Shining Bright</span>
+          </div>
+        </div>
+
+        <!-- Polaroid Card 6: Another Solo Photo -->
+        <div class="polaroid-card" data-tilt data-caption="I can't wait to see everything you achieve this year." data-date="Dedication &amp; Goals" data-tag="So Proud">
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-photo-frame">
+            <img src="images/proud-solo.jpg" alt="So Proud of You" class="polaroid-img" style="object-position: center 20%;" loading="lazy">
+            <div class="photo-overlay">
+              <span>View Memory 🔍</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">
+            <span class="caption-title">So Proud of You 💗</span>
+            <span class="caption-date">Dedication &amp; Goals • Achieving Dreams</span>
+          </div>
+        </div>
+
+        <!-- Polaroid Card 7: Our Favorite Couple Photo -->
+        <div class="polaroid-card" data-tilt data-caption="I'll always be cheering for you and your dreams." data-date="Forever In Your Corner" data-tag="Always With You">
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-photo-frame">
+            <img src="images/first-date.jpg" alt="Always Cheering For You" class="polaroid-img" style="object-position: center 30%;" loading="lazy">
+            <div class="photo-overlay">
+              <span>View Memory 🔍</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">
+            <span class="caption-title">Always Cheering For You 💌</span>
+            <span class="caption-date">Forever In Your Corner • By Your Side</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Polaroid Lightbox Modal -->
+      <div class="lightbox" id="gallery-lightbox" aria-hidden="true" role="dialog">
+        <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+          <button class="lightbox-close" id="lightbox-close" aria-label="Close dialog">✕</button>
+          <div class="lightbox-card">
+            <div class="lightbox-photo-wrap">
+              <img src="" alt="Enlarged memory" id="lightbox-img">
+            </div>
+            <div class="lightbox-info">
+              <span class="lightbox-tag" id="lightbox-tag">Chapter</span>
+              <h3 class="lightbox-title" id="lightbox-title">Memory Title</h3>
+              <p class="lightbox-desc" id="lightbox-desc">Caption goes here...</p>
+              <div class="lightbox-nav-row">
+                <span class="lightbox-counter" id="lightbox-counter">1 of 6</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         MOMENT 4: REASONS WHY I LOVE YOU (TAPPABLE HEARTS)
+         ============================================== -->
+    <section class="story-moment moment-reasons" id="moment-4">
+      <div class="section-header">
+        <span class="sub-heading">22 Sweet Reasons For Your 22nd Birthday</span>
+        <h2 class="section-title">22 Reasons Why I Love You</h2>
+        <div class="divider-romantic"><span>❦</span></div>
+        <p class="section-desc">
+          Tap each glowing heart to reveal one of 22 reasons why my heart falls deeper in love with you every single day.
+        </p>
+      </div>
+
+      <div class="reasons-progress-container">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="reasons-progress-fill"></div>
+        </div>
+        <div class="progress-stats">
+          <span>Discovered: <strong id="reasons-found-count">0</strong> / 22</span>
+          <button class="reveal-all-btn" id="reveal-all-btn" title="Open all hearts at once">Reveal All 💖</button>
+        </div>
+      </div>
+
+      <div class="hearts-wall" id="hearts-wall">
+        <!-- 22 Tappable Romantic Hearts generated with dynamic content -->
+      </div>
+
+      <!-- Active Reason Display Card (Responsive Drawer/Modal) -->
+      <div class="reason-modal" id="reason-modal" aria-hidden="true">
+        <div class="reason-modal-backdrop" id="reason-modal-backdrop"></div>
+        <div class="reason-modal-card">
+          <button class="reason-modal-close" id="reason-modal-close">✕</button>
+          <div class="reason-number-badge" id="modal-reason-number">#1</div>
+          <div class="reason-sparkle-icon">✨</div>
+          <h3 class="reason-modal-title" id="modal-reason-title">The Way You Smile</h3>
+          <p class="reason-modal-text" id="modal-reason-text">Detailed romantic message goes here.</p>
+          <div class="reason-modal-actions">
+            <button class="romantic-btn sm" id="modal-next-heart">Next Sweet Reason ➔</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         MOMENT 4.5 / INTERACTIVE BIRTHDAY CAKE & MAKE A WISH
+         ============================================== -->
+    <section class="story-moment moment-cake" id="moment-cake">
+      <div class="section-header">
+        <span class="sub-heading">A 22nd Birthday Tradition</span>
+        <h2 class="section-title">Make Your 22nd Birthday Wish</h2>
+        <div class="divider-romantic"><span>❦</span></div>
+        <p class="section-desc">Close your eyes, make a wish for your 22nd year, and blow out the candles!</p>
+      </div>
+
+      <div class="cake-stage">
+        
+        <!-- Glowing Wish Prompt -->
+        <div class="wish-instruction" id="wish-instruction">
+          <span class="wish-wand">🪄</span>
+          <span>Tap the golden candles to blow them out &amp; make your wish!</span>
+        </div>
+
+        <!-- 3D-Look Interactive Cake -->
+        <div class="interactive-cake" id="interactive-cake">
+          
+          <!-- Golden 22 Candles Layer -->
+          <div class="cake-candles cake-number-candles">
+            
+            <!-- Left Golden Digit 2 -->
+            <div class="candle golden-num-candle num-2-left">
+              <div class="candle-flame active" id="flame-1">
+                <div class="flame-core"></div>
+                <div class="flame-glow"></div>
+              </div>
+              <div class="candle-wick"></div>
+              <div class="gold-digit-wrap">
+                <span class="gold-digit">2</span>
+              </div>
+              <div class="smoke-particle" id="smoke-1"></div>
+            </div>
+
+            <!-- Right Golden Digit 2 -->
+            <div class="candle golden-num-candle num-2-right">
+              <div class="candle-flame active" id="flame-2">
+                <div class="flame-core"></div>
+                <div class="flame-glow"></div>
+              </div>
+              <div class="candle-wick"></div>
+              <div class="gold-digit-wrap">
+                <span class="gold-digit">2</span>
+              </div>
+              <div class="smoke-particle" id="smoke-2"></div>
+            </div>
+
+            <!-- Sparkle side candle -->
+            <div class="candle side-candle candle-3">
+              <div class="candle-flame active" id="flame-3">
+                <div class="flame-core"></div>
+                <div class="flame-glow"></div>
+              </div>
+              <div class="candle-wick"></div>
+              <div class="candle-stick"></div>
+              <div class="smoke-particle" id="smoke-3"></div>
+            </div>
+
+          </div>
+
+          <!-- Cake Tiers -->
+          <div class="cake-body">
+            <!-- Top Tier -->
+            <div class="cake-tier tier-top">
+              <div class="cake-frosting frosting-top"></div>
+              <div class="strawberry-decorations">
+                <span>🍓</span><span>🍓</span><span>🍓</span>
+              </div>
+            </div>
+            <!-- Middle Tier -->
+            <div class="cake-tier tier-mid">
+              <div class="cake-frosting frosting-mid"></div>
+              <div class="cream-pearls">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+            <!-- Base Tier -->
+            <div class="cake-tier tier-base">
+              <div class="cake-frosting frosting-base"></div>
+              <div class="ribbon-band"></div>
+            </div>
+            <!-- Gold Cake Stand -->
+            <div class="cake-stand">
+              <div class="stand-plate"></div>
+              <div class="stand-pillar"></div>
+              <div class="stand-foot"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blow Out Button for convenience -->
+        <div class="cake-action-row">
+          <button class="romantic-btn primary-pulse" id="btn-blow-candles">
+            <span class="btn-text">🌬️ Blow Out The Candles!</span>
+            <span class="btn-glow"></span>
+          </button>
+        </div>
+
+        <!-- Wish Made Message Box -->
+        <div class="wish-success-box" id="wish-success-box">
+          <div class="success-icon">🎉</div>
+          <h3>Your 22nd Birthday Wish is Locked in the Stars!</h3>
+          <p>May every single dream, goal, and quiet prayer you carry in your beautiful heart blossom into reality throughout Chapter 22.</p>
+          <button class="romantic-btn sm" id="btn-to-finale">Go to Your 22nd Birthday Surprise 🎁</button>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         MOMENT 5: GRAND FINALE SURPRISE
+         ============================================== -->
+    <section class="story-moment moment-finale" id="moment-5">
+      <div class="finale-card glass-card">
+        
+        <div class="sparkling-crown">👑</div>
+
+        <span class="finale-eyebrow">HAPPY 22ND BIRTHDAY TO MY WHOLE WORLD</span>
+
+        <!-- The Emotional Grand Statement -->
+        <h2 class="finale-headline">
+          “In every lifetime,<br>
+          <span class="script-huge">I’d choose you.</span>”
+          <span class="glowing-red-heart">❤️</span>
+        </h2>
+
+        <div class="divider-romantic"><span>❦</span></div>
+
+        <p class="finale-love-letter">
+          Out of 8 billion people on this earth, my heart found its home in you. 
+          As you turn 22 today, I want to remind you how proud I am of the man you are, and how grateful I am for every smile, every laugh, and every quiet moment we share.
+        </p>
+
+        <!-- Birthday Milestone Surprise Showcase -->
+        <div class="birthday-milestone-showcase">
+          <div class="milestone-pill-row">
+            <div class="milestone-pill">
+              <span class="milestone-number">22</span>
+              <span class="milestone-label">Golden Years</span>
+            </div>
+            <div class="milestone-pill">
+              <span class="milestone-number">8,035+</span>
+              <span class="milestone-label">Days of Sunshine</span>
+            </div>
+            <div class="milestone-pill">
+              <span class="milestone-number">∞</span>
+              <span class="milestone-label">Dreams Ahead</span>
+            </div>
+          </div>
+
+          <div class="birthday-wishes-card">
+            <div class="wish-card-glow"></div>
+            <span class="wish-card-badge">CHAPTER 22 MANIFESTO ✨</span>
+            <p class="wish-card-text">
+              May this 22nd year be your most rewarding, joyful, and successful chapter yet. May your passions take flight, your days be filled with peace, and every quiet prayer you hold come true. Happy 22nd Birthday, My King!
+            </p>
+          </div>
+        </div>
+
+        <!-- Final Interactive Shower Buttons -->
+        <div class="finale-actions">
+          <button class="romantic-btn primary-pulse" id="btn-shower-love">
+            <span class="btn-text">Celebrate His 22nd Birthday! 🎊</span>
+            <span class="btn-glow"></span>
+          </button>
+          
+          <button class="romantic-btn secondary" id="btn-replay-journey">
+            <span>Replay Our Journey ↺</span>
+          </button>
+        </div>
+
+        <div class="customization-tip">
+          <p>Tip: You can customize names, letters, photos &amp; birthday wishes directly in the code or use the quick customize panel.</p>
+          <button class="link-edit-btn" id="btn-open-editor">✏️ Customize Website Details</button>
+        </div>
+
+      </div>
+
+      <!-- Footer watermark -->
+      <footer class="romantic-footer">
+        <p>Crafted with endless love &amp; stardust for your 22nd birthday ✨</p>
+      </footer>
+    </section>
+
+  </main>
+
+
+  <!-- ==============================================
+       QUICK CUSTOMIZATION MODAL (User friendly editor)
+       ============================================== -->
+  <aside class="customizer-drawer" id="customizer-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Personalize His 22nd Birthday Card</h3>
+        <button class="drawer-close" id="drawer-close">✕</button>
+      </div>
+      <div class="drawer-body">
+        <p class="drawer-intro">Edit the details right here to make it uniquely yours, then click "Apply Changes"!</p>
+        
+        <div class="form-group">
+          <label for="edit-bf-name">Boyfriend's Name / Pet Name:</label>
+          <input type="text" id="edit-bf-name" value="My Love" placeholder="e.g. Alex, Baby, My King">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-your-name">Your Name / Signature:</label>
+          <input type="text" id="edit-your-name" value="Your Favorite Person ❤️" placeholder="e.g. Emma, Your Girl">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-birthday-wish">22nd Birthday Wish Message:</label>
+          <input type="text" id="edit-birthday-wish" value="May this 22nd year be your most rewarding, joyful, and successful chapter yet! Happy 22nd Birthday!" placeholder="Write a special birthday wish...">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-letter-text">Heartfelt Letter (Custom message):</label>
+          <textarea id="edit-letter-text" rows="5" placeholder="Write your personal message here..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="romantic-btn primary-pulse" id="btn-save-customizations">Apply Changes ✨</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
