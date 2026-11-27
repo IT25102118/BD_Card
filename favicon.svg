@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B8B" />
+      <stop offset="50%" stop-color="#D90429" />
+      <stop offset="100%" stop-color="#720026" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <!-- Background circle with soft romantic tint -->
+  <circle cx="50" cy="50" r="48" fill="#FFF0EB" stroke="#FFCCD5" stroke-width="2"/>
+  <!-- Glowing Heart -->
+  <path d="M50,82 C25,65 10,48 10,32 C10,18 20,8 33,8 C41,8 47,13 50,19 C53,13 59,8 67,8 C80,8 90,18 90,32 C90,48 75,65 50,82 Z" 
+        fill="url(#heartGrad)" filter="url(#glow)"/>
+  <!-- Sparkles -->
+  <circle cx="32" cy="24" r="3" fill="#FFFFFF" opacity="0.8"/>
+  <polygon points="76,20 78,25 83,27 78,29 76,34 74,29 69,27 74,25" fill="#FFE066"/>
+</svg>
